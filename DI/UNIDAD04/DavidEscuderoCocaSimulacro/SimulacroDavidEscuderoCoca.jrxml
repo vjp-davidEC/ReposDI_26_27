@@ -1,0 +1,289 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="SimulacroDavidEscuderoCoca" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="fdf28a6a-6d3a-4826-a29f-8481cf28a9d5">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SimulacroDavidEscuderoCoca"/>
+	<parameter name="anioMinimo" class="java.lang.Integer"/>
+	<query language="SQL"><![CDATA[SELECT
+    p.titulo,
+    p.genero,
+    p.anio,
+    p.duracion_min,
+    p.recaudacion_millones,
+    p.puntuacion,
+    d.nombre AS director,
+    d.pais
+FROM cine_informes.peliculas p
+JOIN cine_informes.directores d ON p.id_director = d.id
+WHERE p.anio >= $P{anioMinimo}
+ORDER BY p.genero, p.anio DESC]]></query>
+	<field name="titulo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="titulo"/>
+		<property name="com.jaspersoft.studio.field.label" value="titulo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="peliculas"/>
+	</field>
+	<field name="genero" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="genero"/>
+		<property name="com.jaspersoft.studio.field.label" value="genero"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="peliculas"/>
+	</field>
+	<field name="anio" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="anio"/>
+		<property name="com.jaspersoft.studio.field.label" value="anio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="peliculas"/>
+	</field>
+	<field name="duracion_min" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="duracion_min"/>
+		<property name="com.jaspersoft.studio.field.label" value="duracion_min"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="peliculas"/>
+	</field>
+	<field name="recaudacion_millones" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="recaudacion_millones"/>
+		<property name="com.jaspersoft.studio.field.label" value="recaudacion_millones"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="peliculas"/>
+	</field>
+	<field name="puntuacion" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="puntuacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="puntuacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="peliculas"/>
+	</field>
+	<field name="director" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre"/>
+		<property name="com.jaspersoft.studio.field.label" value="director"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="directores"/>
+	</field>
+	<field name="pais" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="pais"/>
+		<property name="com.jaspersoft.studio.field.label" value="pais"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="directores"/>
+	</field>
+	<variable name="numeroPeliculas" resetType="Group" calculation="Count" resetGroup="GrupoGenero" class="java.lang.Integer">
+		<expression><![CDATA[$F{titulo}]]></expression>
+	</variable>
+	<variable name="duracionMedia" resetType="Group" calculation="Average" resetGroup="GrupoGenero" class="java.lang.Double">
+		<expression><![CDATA[$F{duracion_min}]]></expression>
+	</variable>
+	<variable name="recaudacionGenero" resetType="Group" calculation="Sum" resetGroup="GrupoGenero" class="java.lang.Double">
+		<expression><![CDATA[$F{recaudacion_millones}]]></expression>
+	</variable>
+	<variable name="recaudacionTotal" calculation="Sum" class="java.lang.Double">
+		<expression><![CDATA[$F{recaudacion_millones}]]></expression>
+	</variable>
+	<group name="titulo">
+		<expression><![CDATA[$F{titulo}]]></expression>
+	</group>
+	<group name="genero">
+		<expression><![CDATA[$F{genero}]]></expression>
+	</group>
+	<group name="anio">
+		<expression><![CDATA[$F{anio}]]></expression>
+	</group>
+	<group name="duracion_min">
+		<expression><![CDATA[$F{duracion_min}]]></expression>
+	</group>
+	<group name="recaudacion_millones">
+		<expression><![CDATA[$F{recaudacion_millones}]]></expression>
+	</group>
+	<group name="puntuacion">
+		<expression><![CDATA[$F{puntuacion}]]></expression>
+	</group>
+	<group name="director">
+		<expression><![CDATA[$F{director}]]></expression>
+	</group>
+	<group name="pais">
+		<expression><![CDATA[$F{pais}]]></expression>
+	</group>
+	<group name="GrupoGenero">
+		<expression><![CDATA[$F{genero}]]></expression>
+		<groupHeader>
+			<band height="40">
+				<element kind="textField" uuid="7ce61813-13a1-489d-baeb-7f0a30c0f2f4" x="-20" y="0" width="595" height="40" fontSize="25.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<box>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<expression><![CDATA[$F{genero}]]></expression>
+				</element>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="79">
+				<element kind="staticText" uuid="14a63bba-8be7-4dfc-a6b7-ebf2b4086782" x="-12" y="10" width="162" height="23" fontSize="14.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<text><![CDATA[Número de peliculas:]]></text>
+				</element>
+				<element kind="staticText" uuid="e6b2b436-d6f9-4008-8740-782bfb846db5" x="-10" y="40" width="162" height="23" fontSize="14.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<text><![CDATA[Duracción media:]]></text>
+				</element>
+				<element kind="staticText" uuid="b79f78ec-96b3-4d62-a4e8-52698f5c4d90" x="290" y="25" width="162" height="23" fontSize="14.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<text><![CDATA[Recaudación género:]]></text>
+				</element>
+				<element kind="textField" uuid="cf50427c-43b2-4916-b9f8-54a3ba810bd9" x="150" y="11" width="140" height="22" fontSize="12.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<expression><![CDATA[$V{numeroPeliculas}]]></expression>
+				</element>
+				<element kind="textField" uuid="7bf9eb4c-3fe1-4b06-8eb5-16d28657af54" x="152" y="40" width="146" height="22" fontSize="12.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<expression><![CDATA[$V{duracionMedia}]]></expression>
+				</element>
+				<element kind="textField" uuid="bd94aa31-d288-4e2c-9907-c5ede472bf34" x="452" y="25" width="124" height="22" fontSize="12.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+					<expression><![CDATA[$V{recaudacionGenero}]]></expression>
+				</element>
+			</band>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="123" splitType="Stretch">
+		<element kind="staticText" uuid="5a5c9cb5-e2cb-4cae-bc4a-7f890959aecb" x="40" y="0" width="479" height="67" forecolor="#FFFFFF" backcolor="#0831FF" mode="Opaque" fontSize="32.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[INFORME DE PELÍCULAS]]></text>
+		</element>
+		<element kind="textField" uuid="f1ceb901-512b-4488-b103-84b1faca3035" x="141" y="93" width="272" height="30" fontSize="12.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA["Películas a partir del año: " + $P{anioMinimo}]]></expression>
+		</element>
+		<element kind="textField" uuid="99f88aec-5607-45e9-b24e-6949b706a7a9" x="204" y="67" width="150" height="30" markup="none" fontSize="14.0" pattern="dd MMMMM yyyy" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</title>
+	<columnHeader height="30" splitType="Stretch">
+		<element kind="staticText" uuid="6b3f3b4f-f9f6-4554-b94c-0ae58b9c0d9c" x="-20" y="0" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="eab1bccb-a325-48f6-b4f2-f523ab1e0814"/>
+			<box>
+				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+			</box>
+			<text><![CDATA[Título]]></text>
+		</element>
+		<element kind="staticText" uuid="f5579c48-006d-4dea-9bee-69822a541c12" x="80" y="0" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6b8cb346-1173-4058-a4c0-0ce3a2e24886"/>
+			<box>
+				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+			</box>
+			<text><![CDATA[Director]]></text>
+		</element>
+		<element kind="staticText" uuid="de47fe0d-cb52-4e46-9354-7144dde4dd58" x="180" y="0" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a8f6db38-4b6d-4deb-9ff8-3c338f8b57c4"/>
+			<box>
+				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+			</box>
+			<text><![CDATA[Año]]></text>
+		</element>
+		<element kind="staticText" uuid="755c0010-b849-401c-8802-4a4b69c7b684" x="280" y="0" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b764d38f-6f5a-4ce1-be25-017520f277b3"/>
+			<box>
+				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+			</box>
+			<text><![CDATA[Duracción min]]></text>
+		</element>
+		<element kind="staticText" uuid="c82bb666-40e2-4185-b273-e1ddb91f9767" x="380" y="0" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f70f4fe8-119e-4757-8449-597fad23f1dc"/>
+			<box>
+				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+			</box>
+			<text><![CDATA[Recaudación M]]></text>
+		</element>
+		<element kind="staticText" uuid="a29ca91a-edb1-4de2-8c9a-216f357d8363" x="480" y="0" width="95" height="30" hTextAlign="Center" vTextAlign="Middle">
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="809ebdf4-e6a6-47db-a5bd-a1e2a21bb4e4"/>
+			<box>
+				<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+			</box>
+			<text><![CDATA[Puntuación]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<element kind="textField" uuid="df8ca6aa-897a-432f-bd39-d7d7088f9355" x="-20" y="0" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="eab1bccb-a325-48f6-b4f2-f523ab1e0814"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{titulo}]]></expression>
+			</element>
+			<element kind="textField" uuid="70926194-6e96-4e68-8684-b3d0f2c0e352" x="80" y="0" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6b8cb346-1173-4058-a4c0-0ce3a2e24886"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{director}]]></expression>
+			</element>
+			<element kind="textField" uuid="789302f7-464c-4ec5-a879-59b2fbee9369" x="180" y="0" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a8f6db38-4b6d-4deb-9ff8-3c338f8b57c4"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{anio}]]></expression>
+			</element>
+			<element kind="textField" uuid="adf589a0-1079-4e28-aa65-d09127035fc5" x="280" y="0" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b764d38f-6f5a-4ce1-be25-017520f277b3"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{duracion_min}]]></expression>
+			</element>
+			<element kind="textField" uuid="c787920e-3da8-4933-8cf3-db5124834f12" x="380" y="0" width="100" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f70f4fe8-119e-4757-8449-597fad23f1dc"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{recaudacion_millones}]]></expression>
+			</element>
+			<element kind="textField" uuid="a132ffa9-004d-4481-8fbb-704fecf92961" x="480" y="0" width="95" height="30" hTextAlign="Center" vTextAlign="Middle">
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="809ebdf4-e6a6-47db-a5bd-a1e2a21bb4e4"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{puntuacion}]]></expression>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+	<pageFooter height="42" splitType="Stretch">
+		<element kind="textField" uuid="58391a2d-c789-4246-94fe-b3bd4732b370" x="180" y="0" width="100" height="42" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="83d1c54d-60a0-483a-8227-56e37df0f3c9" x="280" y="0" width="100" height="42" evaluationTime="Report" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[" de " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="70" splitType="Stretch">
+		<element kind="textField" uuid="221aacca-5590-4254-a3e3-945b64d1f46e" x="84" y="0" width="435" height="30" fontSize="15.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA["Total de películas: " + $V{numeroPeliculas}]]></expression>
+		</element>
+		<element kind="textField" uuid="1b6f91f2-3a98-4a62-926e-074e5c117a06" x="84" y="40" width="435" height="30" fontSize="15.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<expression><![CDATA["Recaudación total acumulada: " + $V{recaudacionTotal}]]></expression>
+		</element>
+	</summary>
+</jasperReport>
